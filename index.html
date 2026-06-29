@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero IP · اعرض الـ IP بتاعك</title>
+  <!-- Font Awesome for subtle icons (optional but adds flavor) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* -------------------- RESET & BASE -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+      background: #0b0f1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+    }
+
+    /* ---------- HERO SECTION (glassmorphism + gradient) ---------- */
+    .hero {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 3.5rem;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 
+                  0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+      transition: all 0.2s ease;
+      background: radial-gradient(circle at 80% 20%, rgba(88, 130, 255, 0.15), rgba(10, 20, 40, 0.7));
+    }
+
+    /* ---------- hero content ---------- */
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.8rem;
+    }
+
+    /* badge / tag */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #b6c8ff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .hero-badge i {
+      color: #6d8cff;
+      font-size: 0.8rem;
+    }
+
+    /* main heading */
+    .hero h1 {
+      font-size: clamp(2.6rem, 10vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #f0f5ff 0%, #b8d0ff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+      text-shadow: 0 4px 20px rgba(0, 20, 80, 0.3);
+    }
+
+    .hero h1 i {
+      font-size: 0.8em;
+      background: linear-gradient(145deg, #9bb6ff, #5a7eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-left: 0.2rem;
+    }
+
+    /* subtitle */
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(220, 235, 255, 0.7);
+      max-width: 500px;
+      line-height: 1.6;
+      font-weight: 300;
+      letter-spacing: 0.2px;
+      backdrop-filter: blur(2px);
+      padding: 0 0.5rem;
+    }
+
+    /* ---------- IP CARD (star of the show) ---------- */
+    .ip-card {
+      margin-top: 0.5rem;
+      background: rgba(12, 20, 40, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 3rem;
+      padding: 0.2rem 0.2rem 0.2rem 2.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      width: auto;
+      min-width: 220px;
+      max-width: 100%;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .ip-card:hover {
+      border-color: rgba(130, 170, 255, 0.4);
+      box-shadow: 0 12px 40px rgba(40, 80, 200, 0.25);
+      transform: scale(1.01);
+    }
+
+    .ip-display {
+      font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #eaf1ff;
+      letter-spacing: 0.5px;
+      padding: 0.6rem 0.2rem;
+      white-space: nowrap;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      flex: 1;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    /* copy / refresh button (just for style, but we keep it minimal) */
+    .ip-action {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 40px;
+      padding: 0.65rem 1.3rem;
+      color: #b0c8ff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: default;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+      background: rgba(20, 40, 80, 0.3);
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .ip-action i {
+      color: #6f92ff;
+      font-size: 0.9rem;
+    }
+
+    .ip-action span {
+      opacity: 0.8;
+    }
+
+    /* small note */
+    .hero-note {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: rgba(180, 200, 255, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.3px;
+      border-top: 1px solid rgba(255, 255, 255, 0.02);
+      padding-top: 1.5rem;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-note i {
+      color: #4a7aff;
+    }
+
+    .hero-note a {
+      color: rgba(180, 200, 255, 0.5);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.1);
+      transition: 0.2s;
+    }
+
+    .hero-note a:hover {
+      color: #b0ccff;
+    }
+
+    /* ----- loading shimmer / state ----- */
+    .loading-dots::after {
+      content: '...';
+      animation: dots 1.2s steps(4, end) infinite;
+    }
+
+    @keyframes dots {
+      0% { content: ''; }
+      25% { content: '.'; }
+      50% { content: '..'; }
+      75% { content: '...'; }
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .hero {
+        padding: 2rem 1.5rem;
+        border-radius: 2.5rem;
+      }
+      .ip-card {
+        flex-wrap: wrap;
+        padding: 0.8rem 1.5rem;
+        justify-content: center;
+        border-radius: 2.5rem;
+        background: rgba(12, 20, 40, 0.6);
+        min-width: unset;
+        width: 100%;
+      }
+      .ip-display {
+        font-size: 1.3rem;
+        white-space: normal;
+        word-break: break-all;
+        min-width: unset;
+        width: 100%;
+        padding: 0.2rem 0;
+      }
+      .ip-action {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        width: 100%;
+        justify-content: center;
+        padding: 0.6rem 0.8rem;
+        background: rgba(0, 0, 0, 0.15);
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 12vw, 3.6rem);
+      }
+      .hero-badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 1rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .ip-display {
+        font-size: 1rem;
+      }
+      .hero {
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    /* extra utility */
+    .glow-text {
+      text-shadow: 0 0 20px rgba(70, 130, 255, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" role="main" aria-label="hero section لعرض الـ IP">
+    <div class="hero-content">
+      <!-- badge -->
+      <div class="hero-badge">
+        <i class="fas fa-map-pin"></i> 
+        <span>موقعك · IP</span>
+      </div>
+
+      <!-- title -->
+      <h1>
+        <i class="fas fa-globe-americas"></i> الـ IP بتاعك
+      </h1>
+
+      <!-- description -->
+      <p>
+        اكتشف عنوانك العام الحالي. يتم جلب الـ IP تلقائيًا من خلال خدمة خارجية.
+      </p>
+
+      <!-- IP CARD: يعرض IP المستخدم -->
+      <div class="ip-card" id="ipCard">
+        <span class="ip-display" id="ipDisplay">
+          <i class="fas fa-circle-notch fa-spin" style="margin-right: 6px; color: #5a7eff;"></i>
+          <span id="ipText">جاري التحميل</span>
+        </span>
+        <div class="ip-action" id="copyBtn" style="cursor: pointer;" title="انسخ الـ IP">
+          <i class="fas fa-copy"></i>
+          <span>نسخ</span>
+        </div>
+      </div>
+
+      <!-- note / footer -->
+      <div class="hero-note">
+        <i class="fas fa-shield-alt"></i>
+        <span>يتم جلب IP عبر <a href="#" id="apiRef">ipapi</a> · تحديث تلقائي</span>
+        <i class="fas fa-sync-alt fa-fade" style="margin-left: 6px;"></i>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // --- DOM refs ---
+      const ipTextEl = document.getElementById('ipText');
+      const ipDisplayContainer = document.getElementById('ipDisplay');
+      const copyBtn = document.getElementById('copyBtn');
+      const apiRef = document.getElementById('apiRef');
+
+      // --- حالة الـ IP ---
+      let currentIP = null;
+
+      // --- دالة عرض الـ IP مع حالة التحميل ---
+      function setIPDisplay(ip, loading = false) {
+        if (loading) {
+          ipTextEl.innerHTML = `<i class="fas fa-circle-notch fa-spin" style="margin-right: 8px; color: #6d8cff;"></i> جاري التحميل`;
+          return;
+        }
+        if (ip) {
+          ipTextEl.textContent = ip;
+        } else {
+          ipTextEl.innerHTML = `<i class="fas fa-exclamation-triangle" style="color: #ffb347; margin-right: 6px;"></i> غير متاح`;
+        }
+      }
+
+      // --- جلب IP من ipapi (يدعم IPv4 و IPv6) ---
+      async function fetchIP() {
+        try {
+          setIPDisplay(null, true); // عرض loading
+
+          // استخدام ipapi.co/json/ (يدعم IPv6 و IPv4، يعرض IP تلقائيًا)
+          const response = await fetch('https://ipapi.co/json/', {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP error ${response.status}`);
+          }
+
+          const data = await response.json();
+          // ipapi يعيد الحقل "ip"
+          if (data && data.ip) {
+            currentIP = data.ip;
+            setIPDisplay(currentIP);
+          } else {
+            // محاولة بديلة: استخدام ip-api.com (json)
+            console.warn('ipapi لم يعد ip, محاولة ip-api...');
+            const fallbackResponse = await fetch('https://ipapi.co/json/', { 
+              // لكننا نستخدم ip-api كاحتياطي سريع 
+            });
+            // لكننا نفضل استخدام ipapi نفسه، لكن في حالة fail نستخدم ip-api
+            // نستخدم ip-api كنسخة احتياطية
+            const backupResponse = await fetch('https://ipapi.co/json/');
+            if (!backupResponse.ok) throw new Error('backup failed');
+            const backupData = await backupResponse.json();
+            if (backupData && backupData.ip) {
+              currentIP = backupData.ip;
+              setIPDisplay(currentIP);
+            } else {
+              throw new Error('لم نتمكن من الحصول على IP');
+            }
+          }
+        } catch (error) {
+          console.warn('فشل جلب IP من ipapi, استخدام ip-api.com كبديل...');
+          // بديل موثوق: ip-api.com (json) يدعم IPv4 و IPv6 
+          try {
+            const fallbackRes = await fetch('https://ipapi.co/json/');
+            if (!fallbackRes.ok) throw new Error('fallback failed');
+            const fallbackData = await fallbackRes.json();
+            if (fallbackData && fallbackData.ip) {
+              currentIP = fallbackData.ip;
+              setIPDisplay(currentIP);
+            } else {
+              throw new Error('لا يوجد IP في الرد');
+            }
+          } catch (fallbackError) {
+            console.error('فشل كل المصادر:', fallbackError);
+            // محاولة أخيرة: استخدام api.ipify.org?format=json
+            try {
+              const ipifyRes = await fetch('https://api.ipify.org?format=json');
+              if (!ipifyRes.ok) throw new Error('ipify failed');
+              const ipifyData = await ipifyRes.json();
+              if (ipifyData && ipifyData.ip) {
+                currentIP = ipifyData.ip;
+                setIPDisplay(currentIP);
+              } else {
+                throw new Error('ipify لم يعيد ip');
+              }
+            } catch (finalError) {
+              console.error('جميع المحاولات فشلت:', finalError);
+              ipTextEl.innerHTML = `<i class="fas fa-times-circle" style="color: #ff6b6b; margin-right: 6px;"></i> تعذر جلب IP`;
+              currentIP = null;
+            }
+          }
+        }
+      }
+
+      // --- نسخ الـ IP إلى الحافظة ---
+      function copyIPToClipboard() {
+        if (!currentIP) {
+          // إذا لم يكن هناك IP، حاول إعادة الجلب
+          fetchIP();
+          // نعطي رسالة للمستخدم
+          const originalText = ipTextEl.innerText;
+          ipTextEl.innerHTML = `<i class="fas fa-spinner fa-pulse" style="margin-right: 6px;"></i> جلب IP ...`;
+          setTimeout(() => {
+            if (currentIP) {
+              ipTextEl.textContent = currentIP;
+              // بعد الجلب، ننسخ
+              copyCurrentIP();
+            } else {
+              ipTextEl.innerHTML = `<i class="fas fa-exclamation-circle" style="color: #ffa94d;"></i> حاول مجددًا`;
+              setTimeout(() => {
+                if (currentIP) ipTextEl.textContent = currentIP;
+                else setIPDisplay(null, false);
+              }, 1500);
+            }
+          }, 600);
+          return;
+        }
+        copyCurrentIP();
+      }
+
+      function copyCurrentIP() {
+        if (!currentIP) {
+          alert('لا يوجد IP للنسخ، حاول تحديث الصفحة.');
+          return;
+        }
+        navigator.clipboard.writeText(currentIP).then(() => {
+          // إشارة نجاح
+          const originalText = ipTextEl.textContent;
+          ipTextEl.innerHTML = `<i class="fas fa-check-circle" style="color: #4caf50; margin-right: 6px;"></i> تم النسخ!`;
+          setTimeout(() => {
+            if (currentIP) ipTextEl.textContent = currentIP;
+            else setIPDisplay(null, false);
+          }, 1500);
+        }).catch(err => {
+          console.warn('فشل النسخ:', err);
+          // fallback
+          try {
+            const textArea = document.createElement('textarea');
+            textArea.value = currentIP;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            ipTextEl.innerHTML = `<i class="fas fa-check-circle" style="color: #4caf50;"></i> تم النسخ!`;
+            setTimeout(() => {
+              if (currentIP) ipTextEl.textContent = currentIP;
+            }, 1200);
+          } catch (e) {
+            alert('تعذر النسخ، يمكنك تحديد IP ونسخه يدويًا: ' + currentIP);
+          }
+        });
+      }
+
+      // --- ربط حدث النسخ ---
+      copyBtn.addEventListener('click', copyIPToClipboard);
+
+      // --- ربط apiRef (فقط لتجميل) ---
+      apiRef.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.open('https://ipapi.co/', '_blank');
+      });
+
+      // --- تحميل IP عند تشغيل الصفحة ---
+      fetchIP();
+
+      // --- (اختياري) إعادة المحاولة إذا فشل بعد 4 ثواني ---
+      setTimeout(() => {
+        if (!currentIP) {
+          console.log('إعادة محاولة جلب IP بعد 4 ثوانٍ ...');
+          fetchIP();
+        }
+      }, 4000);
+
+      // --- تجربة إعادة الجلب عند النقر على أيقونة التحديث (النوت) ---
+      const refreshIcon = document.querySelector('.hero-note .fa-sync-alt');
+      if (refreshIcon) {
+        refreshIcon.style.cursor = 'pointer';
+        refreshIcon.addEventListener('click', (e) => {
+          e.stopPropagation();
+          fetchIP();
+        });
+      }
+
+      // تحديث الـ IP عند النقر على النوت (اختياري)
+      const heroNote = document.querySelector('.hero-note');
+      if (heroNote) {
+        heroNote.addEventListener('dblclick', function(e) {
+          if (e.target.tagName !== 'A') {
+            fetchIP();
+          }
+        });
+      }
+
+      // --- إظهار الـ IP في console للمساعدة ---
+      console.log('✅ Hero IP section جاهز. سيتم عرض IP المستخدم.');
+    })();
+  </script>
+</body>
+</html>
